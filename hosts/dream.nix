@@ -114,6 +114,8 @@ in
         width = 5120;
         height = 1440;
         refresh = 240;
+        # Needs the monitor's own OSD "VRR Control" on, or the screen blanks.
+        vrr = true;
         x = 0;
         y = 1200;
       };
@@ -129,6 +131,9 @@ in
     # CPU. If dream has an NVIDIA GPU, also set `itera.nvidia.enable = true;` (auto
     # then picks the CUDA build); for an AMD GPU set `ai.ollama.acceleration = "rocm";`.
   };
+  # itera's NVIDIA module sets this to "0", which blocks VRR for OpenGL games.
+  environment.variables.__GL_VRR_ALLOWED = lib.mkForce "1";
+
   # SKIPPED (per user): MT7927 initrd systemd-udevd TimeoutStopSec BT boot-hang hack.
 
   # Ship the missing MT7927 Bluetooth firmware (see the `let` block above).
