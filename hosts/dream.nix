@@ -109,10 +109,11 @@ in
         x = 0;
         y = 0;
       };
+      # Samsung Odyssey G93SD 49" (replaced the 3840x1080 49").
       "DP-3" = {
-        width = 3840;
-        height = 1080;
-        refresh = 120;
+        width = 5120;
+        height = 1440;
+        refresh = 240;
         x = 0;
         y = 1200;
       };
