@@ -543,11 +543,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796068532,
-        "narHash": "sha256-144GS2rY41i9GRtTUSUf8lKRHgPYHSCQJzoqfc047n4=",
+        "lastModified": 1796069634,
+        "narHash": "sha256-qbktfiZ4eb6521biAql4xY0lNUUMG/di4ciA0UOMVCQ=",
         "owner": "lcleveland",
         "repo": "network-mcp",
-        "rev": "3b920e6b2e9b6a1524c005652052198da844426e",
+        "rev": "55cfc5a11a0d1f6175c8946824f5c109e947d33a",
         "type": "github"
       },
       "original": {
