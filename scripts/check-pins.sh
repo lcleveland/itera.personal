@@ -37,6 +37,16 @@ report stability-matrix "$(attr version "$f")" "$(gh_latest LykosAI/StabilityMat
 
 f=$P/itera.personal/hosts/apps/dream/orca-slicer-mcp.nix
 report orca-slicer-mcp "$(attr version "$f")" "$(gh_latest MaxEllis/OrcaSlicer)"
+# OrcaSlicer 2.6.0 has a built-in MCP server: once nixpkgs ships it, retire the fork
+# (see the TODO in orca-slicer-mcp.nix).
+v=$(cd "$P/itera.personal" && nix eval --raw --inputs-from . nixpkgs#orca-slicer.version 2>/dev/null)
+if [ -z "$v" ]; then
+  report orca-slicer-2.6 "<2.6.0" "" "(nixpkgs orca-slicer)"
+elif [ "$(printf '%s\n' 2.6.0 "$v" | sort -V | head -1)" = 2.6.0 ]; then
+  printf '%-22s %-24s %-24s %s\n' orca-slicer-2.6 "<2.6.0" "$v" "RETIRE orca-slicer-mcp fork, use built-in MCP"; rc=1
+else
+  report orca-slicer-2.6 "$v" "$v" "(nixpkgs; waiting for 2.6.0)"
+fi
 
 f=$P/freetoken/pkgs/freetoken-desktop/default.nix
 # Only pre-releases exist, so /releases/latest 404s; take the newest of any kind.

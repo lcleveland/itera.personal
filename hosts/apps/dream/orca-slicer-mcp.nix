@@ -2,8 +2,15 @@
 # Claude can drive the slicer through `uvx orcaslicer-mcp`. Replaces stock
 # orca-slicer (2.5.3); runs as `orca-slicer-mcp` on ~/.config/OrcaSlicer.
 # The launcher turns the Remote API on (localhost only) before each start; the
-# connector reads the token from OrcaSlicer.conf by itself. Upstream plans a
-# built-in MCP server in OrcaSlicer 2.6.0; drop this module once that ships.
+# connector reads the token from OrcaSlicer.conf by itself.
+#
+# TODO(orca 2.6.0): OrcaSlicer 2.6.0 ships its own MCP server (Preferences >
+# General > AI features) and this fork goes unmaintained. When nixpkgs has
+# orca-slicer >= 2.6.0 (scripts/check-pins.sh flags it): switch back to
+# pkgs.orca-slicer with the GDK_BACKEND/WEBKIT wrapping below, enable the
+# built-in server declaratively (find its conf keys like remote_api_* here),
+# point Claude Code at it instead of `uvx orcaslicer-mcp`, drop pkgs.uv if
+# nothing else needs it, and delete this module and its check-pins entries.
 # Forced onto XWayland: as a native Wayland GTK client on the NVIDIA driver its
 # wxWidgets/GL panels and WebKit pages render garbage and blank out on mouse
 # movement; WebKit's DMABUF renderer also has to go (tested 2026-12-05, 2.5.3).
