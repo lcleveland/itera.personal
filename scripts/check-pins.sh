@@ -35,6 +35,9 @@ report exiled-exchange-2 "$(attr version "$f")" "$(gh_latest Kvan7/Exiled-Exchan
 f=$P/itera.personal/hosts/apps/dream/stability-matrix.nix
 report stability-matrix "$(attr version "$f")" "$(gh_latest LykosAI/StabilityMatrix)"
 
+f=$P/itera.personal/hosts/apps/dream/orca-slicer-mcp.nix
+report orca-slicer-mcp "$(attr version "$f")" "$(gh_latest MaxEllis/OrcaSlicer)"
+
 f=$P/freetoken/pkgs/freetoken-desktop/default.nix
 # Only pre-releases exist, so /releases/latest 404s; take the newest of any kind.
 report freetoken-desktop "$(attr version "$f")" \
