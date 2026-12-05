@@ -46,9 +46,10 @@
     # selects the installer and verifies it — there is nothing else to pin, and
     # bumping this IS the upgrade path.
     #
-    # This is 8.11.0-19508 (falcon-sensor_8.11.0-19508_amd64.deb, sha256
-    # efe5dc64...0aefc). Bumped from 8.10.0-19402 on 2026-10-21: on kernel 7.3.0
-    # that build fell into RFM ("BPF program-load error, code=0xE00400AD").
+    # This is 8.13.0-19705 (falcon-sensor_8.13.0-19705_amd64.deb, sha256
+    # 6826e217...4f692), bumped from 8.11.0-19508 on 2026-12-05. Earlier, 8.10.0-19402
+    # was dropped on 2026-10-21: on kernel 7.3.0 it fell into RFM ("BPF program-load
+    # error, code=0xE00400AD").
     # List what this tenant can install, each with the line to paste here:
     #
     #   nix run github:lcleveland/falcon-sensor#find-sensor -- \
@@ -59,7 +60,7 @@
     # same config could land on different sensors, and every boot would have to ask
     # the API which one to use. With it set, a host that already has this sensor does
     # NO network I/O at boot — the .installed-hash check happens before authentication.
-    hash = "sha256-7+XcZDw9wpLix9/UaYMV8Jjp12WE+jrIMCmMAgJQrvw=";
+    hash = "sha256-aCbiFxJZxx9VdjQAKRlbIMboSCeDCyP5SWMiGkVE9pI=";
 
     # Sensor Download API credentials. Mandatory: the module asserts on both, since
     # without them the host cannot download the sensor at all.
