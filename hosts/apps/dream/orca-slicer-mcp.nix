@@ -1,13 +1,35 @@
 # OrcaSlicer MCP build (MaxEllis fork with a Remote API on 127.0.0.1:13130), so
-# Claude can drive the slicer through `uvx orcaslicer-mcp`. Installed next to
-# stock orca-slicer as `orca-slicer-mcp`; both share ~/.config/OrcaSlicer.
-# Enable it in Preferences > Remote API. Upstream plans a built-in MCP server in
-# OrcaSlicer 2.6.0; drop this module once that ships.
-# Same XWayland/DMABUF wrapping as orca-slicer.nix, for the same NVIDIA bugs.
+# Claude can drive the slicer through `uvx orcaslicer-mcp`. Replaces stock
+# orca-slicer (2.5.3); runs as `orca-slicer-mcp` on ~/.config/OrcaSlicer.
+# The launcher turns the Remote API on (localhost only) before each start; the
+# connector reads the token from OrcaSlicer.conf by itself. Upstream plans a
+# built-in MCP server in OrcaSlicer 2.6.0; drop this module once that ships.
+# Forced onto XWayland: as a native Wayland GTK client on the NVIDIA driver its
+# wxWidgets/GL panels and WebKit pages render garbage and blank out on mouse
+# movement; WebKit's DMABUF renderer also has to go (tested 2026-12-05, 2.5.3).
 { pkgs, lib, ... }:
 let
   version = "2.5.0-mcp.20";
   pname = "orca-slicer-mcp";
+
+  # Keeps the API token out of the repo and the store: reuse the one in
+  # OrcaSlicer.conf, or mint one there. No conf yet (very first launch): the app
+  # writes it on exit, and the next launch enables the API.
+  enableRemoteApi = pkgs.writeShellScript "orca-enable-remote-api" ''
+    conf="''${XDG_CONFIG_HOME:-$HOME/.config}/OrcaSlicer/OrcaSlicer.conf"
+    [ -f "$conf" ] || exit 0
+    jq=${lib.getExe pkgs.jq}
+    token=$($jq -r '.app.remote_api_token // empty' "$conf") || exit 0
+    [ -n "$token" ] || token=$(${pkgs.coreutils}/bin/od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+    tmp=$(mktemp "$conf.XXXXXX") || exit 0
+    if $jq --arg t "$token" \
+        '.app += {remote_api_enabled: true, remote_api_bind_lan: false, remote_api_token: $t}' \
+        "$conf" > "$tmp"; then
+      mv "$tmp" "$conf" # mktemp's 0600 also hides the token from other users
+    else
+      rm -f "$tmp"
+    fi
+  '';
 
   src = pkgs.fetchurl {
     url = "https://github.com/MaxEllis/OrcaSlicer/releases/download/v${version}/OrcaSlicer-MCP-${version}-linux-x64.AppImage";
@@ -57,6 +79,7 @@ in
       buildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/${pname} \
+          --run ${enableRemoteApi} \
           --set GDK_BACKEND x11 \
           --set WEBKIT_DISABLE_DMABUF_RENDERER 1
       '';
