@@ -289,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796483521,
-        "narHash": "sha256-yEJFCcnMhACgaYrqgrt4I8oWLyoGvWYbcRE0dkThFWA=",
+        "lastModified": 1796589180,
+        "narHash": "sha256-ZE0W5+eNd75oUsOdrRRyUeubVQJZyKSO1hr1gf7YCtw=",
         "owner": "lcleveland",
         "repo": "freetoken",
-        "rev": "620b133693a65d89ec826a615b1b60c9be2415e3",
+        "rev": "76f91b6ef064b21c049b01f6f8a09d32f8c4e788",
         "type": "github"
       },
       "original": {
