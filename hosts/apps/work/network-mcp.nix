@@ -8,6 +8,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -103,4 +104,27 @@
         '{token: ($t | rtrimstr("\n"))}' > /run/network-mcp-netbox-token
     '';
   };
+
+  # Management prefixes are read from NetBox once, at start. network-online.target
+  # doesn't mean DNS can resolve netbox.lselectric.local yet (12/02 and 12/07 the
+  # lookup failed with "server misbehaving" and the server fell back to the static
+  # prefixes list), so wait up to 60 s for the name. Never fails the start: if it
+  # still doesn't resolve, the fallback list applies as before.
+  # The host names come from the netbox sources configured above.
+  # break, not exit: preStart is merged with any preStart the upstream module sets.
+  systemd.services.network-mcp.preStart =
+    let
+      hostOf = url: builtins.head (builtins.match "[a-z]+://([^/:]+).*" url);
+      netboxHosts = map (s: hostOf s.url) (
+        builtins.filter (s: (s.type or "") == "netbox") config.services.network-mcp.settings.sources
+      );
+    in
+    lib.concatMapStrings (host: ''
+      resolved=
+      for _ in $(seq 60); do
+        if ${pkgs.glibc.bin}/bin/getent hosts ${host} >/dev/null; then resolved=1; break; fi
+        sleep 1
+      done
+      [ -n "$resolved" ] || echo "${host} did not resolve within 60s; starting with the fallback prefixes" >&2
+    '') netboxHosts;
 }
