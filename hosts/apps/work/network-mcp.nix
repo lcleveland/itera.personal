@@ -122,7 +122,7 @@
     lib.concatMapStrings (host: ''
       resolved=
       for _ in $(seq 60); do
-        if ${pkgs.glibc.bin}/bin/getent hosts ${host} >/dev/null; then resolved=1; break; fi
+        if ${pkgs.getent}/bin/getent hosts ${host} >/dev/null; then resolved=1; break; fi
         sleep 1
       done
       [ -n "$resolved" ] || echo "${host} did not resolve within 60s; starting with the fallback prefixes" >&2
