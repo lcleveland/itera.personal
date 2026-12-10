@@ -46,7 +46,7 @@
 
     # Hash of the fetched NSClient.run. NOT universal — Netskope rebuilds the
     # installer per tenant and version, so this pins the exact build the tenant is
-    # currently serving: v144.0.0.2885 (upstream's packaging still names and carries
+    # currently serving: v144.0.1.2880 (upstream's packaging still names and carries
     # v141.1.7.2827 as its offline fallback). It changes whenever the tenant is moved
     # to a new client release, and the fetch then fails with a hash mismatch.
     # Re-pin with:
@@ -54,10 +54,10 @@
     #   nix store prefetch-file --name NSClient.run \
     #     "https://download-lselectric.goskope.com/dlr/linux/get"
     #
-    # (Verified current as of 2026-12-09: 144.0.0.2885.) The client cannot self-update on NixOS
+    # (Verified current as of 2026-12-10: 144.0.1.2880.) The client cannot self-update on NixOS
     # (immutable store), so bumping this hash IS the update path — which is why
     # `autoUpdate` is left at its default of false.
-    hash = "sha256-wjlFT8IhIEi2KfOYPgzihBLXt9IS6APvFwSAeOP4WYM=";
+    hash = "sha256-0GN8qqVMXFdFA8WN3/eb202PKcIQBgxFI2af3L0Fs2A=";
 
     # Tray UI — two per-user services, both wired to graphical-session.target:
     # stagentapp (the watchdog / session IPC broker) and stagentui (the GTK tray icon
