@@ -48,6 +48,10 @@ else
   report orca-slicer-2.6 "$v" "$v" "(nixpkgs; waiting for 2.6.0)"
 fi
 
+f=$P/itera.personal/hosts/apps/common/reddit-mcp.nix
+report reddit-mcp-server "$(attr version "$f")" \
+  "$(curl -fsS https://registry.npmjs.org/reddit-mcp-server/latest | jq -r .version)" "(npm)"
+
 f=$P/freetoken/pkgs/freetoken-desktop/default.nix
 # Only pre-releases exist, so /releases/latest 404s; take the newest of any kind.
 report freetoken-desktop "$(attr version "$f")" \
