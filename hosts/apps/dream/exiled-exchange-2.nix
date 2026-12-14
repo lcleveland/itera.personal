@@ -23,8 +23,6 @@ let
 
   exiled-exchange-2-pkg = pkgs.appimageTools.wrapType2 {
     inherit pname version src;
-    # the sandbox hides host /etc/xdg; without its mimeapps.list xdg-open ignores the system default browser
-    extraBwrapArgs = [ "--ro-bind-try /etc/xdg /etc/xdg" ];
     extraInstallCommands = ''
       install -m 444 -D ${desktopItem}/share/applications/exiled-exchange-2.desktop \
         $out/share/applications/exiled-exchange-2.desktop
