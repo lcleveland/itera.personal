@@ -50,7 +50,8 @@ in
       buildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/exiled-exchange-2 \
-          --add-flags "--disable-gpu --no-overlay"
+          --add-flags "--disable-gpu --no-overlay" \
+          --set BROWSER vivaldi # the AppImage sandbox hides /etc/xdg/mimeapps.list, so xdg-open would fall back to google-chrome
       '';
     })
   ];
