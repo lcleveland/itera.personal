@@ -23,6 +23,8 @@ let
 
   exiled-exchange-2-pkg = pkgs.appimageTools.wrapType2 {
     inherit pname version src;
+    # the sandbox hides host /etc/xdg; without its mimeapps.list xdg-open ignores the system default browser
+    extraBwrapArgs = [ "--ro-bind-try /etc/xdg /etc/xdg" ];
     extraInstallCommands = ''
       install -m 444 -D ${desktopItem}/share/applications/exiled-exchange-2.desktop \
         $out/share/applications/exiled-exchange-2.desktop
@@ -50,8 +52,7 @@ in
       buildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/exiled-exchange-2 \
-          --add-flags "--disable-gpu --no-overlay" \
-          --set BROWSER vivaldi # the AppImage sandbox hides /etc/xdg/mimeapps.list, so xdg-open would fall back to google-chrome
+          --add-flags "--disable-gpu --no-overlay"
       '';
     })
   ];
