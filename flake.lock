@@ -391,11 +391,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1797304879,
-        "narHash": "sha256-8kMaN7sB8fxTHgEY7zUrBaAwZ+yKgNGPZJNAu/fcWGU=",
+        "lastModified": 1797305124,
+        "narHash": "sha256-oyQuEq3fYs+q9oF4SheRqAGhsnLQlgoyR44kd5Y+9RU=",
         "owner": "lcleveland",
         "repo": "itera",
-        "rev": "f1f37721a51f3480ed30e9ec1ada542e77f28bcf",
+        "rev": "dd8e58d3d8161b43df7d6d2b0a24b3f243f6b07f",
         "type": "github"
       },
       "original": {
