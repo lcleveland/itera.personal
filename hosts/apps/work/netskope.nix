@@ -260,6 +260,8 @@
           }
           "ipIndicator"
           "iteraUpdate"
+          # The vLLM toggle (itera.ai.vllm); skipped by DMS where vLLM is off.
+          "iteraVllm"
           "notificationButton"
           "battery"
           "controlCenterButton"
