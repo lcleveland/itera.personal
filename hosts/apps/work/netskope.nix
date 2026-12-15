@@ -201,74 +201,14 @@
   # reaches the state through this path. The per-user stAgentUI/stAgentCli read
   # data/nsusercert.p12 via /opt/netskope/stagent/data, so they never traverse
   # statePath itself, and netskope-setup sets app/, data/ and logs/ to 0755 inside.
-  # Register the widget with DMS. Enabling a plugin does not put it on a bar, and
-  # itera's bar list is one mkDefault value with no way to append to it, so this is
-  # a copy of itera's default bar (modules/nixos/desktop/dankmaterialshell.nix) with
-  # `netskope` added next to the system tray. Re-copy it when itera's bar changes.
-  itera.programs.dankMaterialShell = lib.mkIf config.services.netskope.dmsWidget.enable {
-    plugins.netskope.src = config.services.netskope.dmsWidget.package;
-    settings.barConfigs = [
-      {
-        id = "default";
-        name = "Main Bar";
-        enabled = true;
-        position = 0;
-        screenPreferences = [ "all" ];
-        showOnLastDisplay = true;
-        leftWidgets = [
-          "launcherButton"
-          "workspaceSwitcher"
-          "layout"
-          "focusedWindow"
-        ];
-        centerWidgets = [
-          "music"
-          "clock"
-          "weather"
-          # The TUIOS widget (Inbox and agents), centred to be noticed.
-          "tuiosInbox"
-        ];
-        rightWidgets = [
-          "systemTray"
-          "netskope"
-          "privacyIndicator"
-          "idleInhibitor"
-          "clipboard"
-          # DMS 49 merged the cpuUsage/memUsage widgets into `sysmon`; this is
-          # the shape its own v48→v49 migration writes for them.
-          {
-            id = "sysmon";
-            enabled = true;
-            popout = "processes";
-            metrics = [
-              {
-                device = "cpu";
-                vals = [ "usage" ];
-              }
-            ];
-          }
-          {
-            id = "sysmon";
-            enabled = true;
-            popout = "processes";
-            metrics = [
-              {
-                device = "memory";
-                vals = [ "used" ];
-              }
-            ];
-          }
-          "ipIndicator"
-          "iteraUpdate"
-          # The vLLM toggle (itera.ai.vllm); skipped by DMS where vLLM is off.
-          "iteraVllm"
-          "notificationButton"
-          "battery"
-          "controlCenterButton"
-        ];
-      }
-    ];
+  # Register the widget with DMS and add it to itera's bar (the bar lists merge;
+  # mkBefore puts it at the front, beside the system tray).
+  itera.programs.dankMaterialShell.plugins.netskope = lib.mkIf config.services.netskope.dmsWidget.enable {
+    src = config.services.netskope.dmsWidget.package;
   };
+  itera.desktop.dankMaterialShell.bar.rightWidgets = lib.mkIf config.services.netskope.dmsWidget.enable (
+    lib.mkBefore [ "netskope" ]
+  );
 
   itera.impermanence.directories = [
     {
