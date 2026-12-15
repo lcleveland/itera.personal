@@ -127,14 +127,8 @@ in
     # Local AI (opt-in): ollama runtime + open-webui chat UI.
     ai.ollama.enable = true;
     ai.openWebui.enable = true;
-    # vLLM on demand (bar widget / `itera-vllm start ID`), never at boot.
-    ai.vllm = {
-      enable = true;
-      models = [
-        "warshanks/Qwen3-8B-abliterated-AWQ"
-        "hotdogs/Qwen3.8-27B-abliterated-AWQ-INT4"
-      ];
-    };
+    # vLLM on demand: search, download and start models from the bar widget.
+    ai.vllm.enable = true;
     # acceleration defaults to "auto" -> CUDA build when itera.nvidia is on, else
     # CPU. If dream has an NVIDIA GPU, also set `itera.nvidia.enable = true;` (auto
     # then picks the CUDA build); for an AMD GPU set `ai.ollama.acceleration = "rocm";`.
