@@ -75,6 +75,8 @@
     # overrides and UBA watchlists are unlicensed too, but share groups with
     # tools that work, so they stay registered and 403.
     # `ips` changes threat blocking tenant-wide; the token's role is the gate.
-    toolGroups = [ "core" "npa" "policy" "events" "scim" "reporting" "steering" "incidents" "devices" "ips" "intel" ];
+    # `spm` and `aicc` are read-only. `client` is left off on purpose (user,
+    # 2026-12-18): its writes reach enrolled clients immediately.
+    toolGroups = [ "core" "npa" "policy" "events" "scim" "reporting" "steering" "incidents" "devices" "ips" "intel" "spm" "aicc" ];
   };
 }
