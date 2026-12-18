@@ -75,8 +75,9 @@
     # overrides and UBA watchlists are unlicensed too, but share groups with
     # tools that work, so they stay registered and 403.
     # `ips` changes threat blocking tenant-wide; the token's role is the gate.
-    # `spm` and `aicc` are read-only. `client` is left off on purpose (user,
-    # 2026-12-18): its writes reach enrolled clients immediately.
-    toolGroups = [ "core" "npa" "policy" "events" "scim" "reporting" "steering" "incidents" "devices" "ips" "intel" "spm" "aicc" ];
+    # Off on purpose (2026-12-18): `client` (writes reach enrolled clients
+    # immediately); `spm` (every /api/v2/spm route 404s on this tenant) and
+    # `aicc` (403, AI Security Discovery not licensed).
+    toolGroups = [ "core" "npa" "policy" "events" "scim" "reporting" "steering" "incidents" "devices" "ips" "intel" ];
   };
 }
