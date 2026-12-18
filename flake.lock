@@ -503,11 +503,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797609860,
-        "narHash": "sha256-+E7YSQJGqJTeTQv44vkuNkrgNYqz8BzgQsOBMEAnNgI=",
+        "lastModified": 1797619682,
+        "narHash": "sha256-HFH9viYbaY2DLOM2SZhMkUzYl3LheEqhrgM1F9h0t0I=",
         "owner": "lcleveland",
         "repo": "netskope-client",
-        "rev": "7c6b3c217ebf7abf6ef45f2ac12492e109c32dba",
+        "rev": "93f86f66987d39fdac6d4c9b1357a054880d387c",
         "type": "github"
       },
       "original": {
