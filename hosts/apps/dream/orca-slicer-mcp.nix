@@ -16,7 +16,7 @@
 # movement; WebKit's DMABUF renderer also has to go (tested 2026-12-05, 2.5.3).
 { pkgs, lib, ... }:
 let
-  version = "2.5.0-mcp.20";
+  version = "2.5.0-mcp.22";
   pname = "orca-slicer-mcp";
 
   # Keeps the API token out of the repo and the store: reuse the one in
@@ -40,7 +40,7 @@ let
 
   src = pkgs.fetchurl {
     url = "https://github.com/MaxEllis/OrcaSlicer/releases/download/v${version}/OrcaSlicer-MCP-${version}-linux-x64.AppImage";
-    hash = "sha256-5KzRkJ6N+6MiziRL413GerWtI+Sr3mgt30NRNdDP7jk=";
+    hash = "sha256-IJMVZLKqx+L3VTX1eQNVyFjsJXJ5Hl6Gin25HKiRXeQ=";
   };
 
   appimageContents = pkgs.appimageTools.extract { inherit pname version src; };

@@ -2,12 +2,12 @@
 # upstream AppImage and wrapped to disable the GPU and the in-game overlay.
 { pkgs, lib, ... }:
 let
-  version = "1.0.101";
+  version = "1.0.104";
   pname = "exiled-exchange-2";
 
   src = pkgs.fetchurl {
     url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/v${version}/Exiled-Exchange-2-${version}.AppImage";
-    hash = "sha256-E55gNhB69Vp+oIWrlt+FNuCt+fD/Nq+kW8o3s0Tv254=";
+    hash = "sha256-P6Rr0jtXna3up4A0bQtVuJwF6jMqozMjUKo0ULJ7eZY=";
   };
 
   appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
