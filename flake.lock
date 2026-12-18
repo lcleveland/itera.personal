@@ -391,11 +391,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1797610060,
-        "narHash": "sha256-nj0aHDeKSyOGMVCfXUGOTlaNOtQQiTspbW9oMn2SgkQ=",
+        "lastModified": 1797614073,
+        "narHash": "sha256-d4AMRMp8ls/XY34rg+SRftkYwsSshmHG+TPhzz4RjqA=",
         "owner": "lcleveland",
         "repo": "itera",
-        "rev": "35847d3cdbbbbaea841c5b4c5c92bacc86c54b27",
+        "rev": "4da54658806736dc925380d1173b0a4adffb4069",
         "type": "github"
       },
       "original": {
@@ -523,11 +523,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797611684,
-        "narHash": "sha256-DITPS3jKgn3KlDncTV1FDh4YKv8gOvcJfWDFNw18y8Q=",
+        "lastModified": 1797614426,
+        "narHash": "sha256-RchtT1M0tt5AdN4Y18D2/ouo6CMWUp8BH1bPickFVMg=",
         "owner": "lcleveland",
         "repo": "netskope-mcp",
-        "rev": "f4b0084c415b88ee7079fa6880fbe647382baf51",
+        "rev": "d1632e5322fbf46eeb40ac7667469ae6c6990576",
         "type": "github"
       },
       "original": {
