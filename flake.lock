@@ -205,11 +205,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797612567,
-        "narHash": "sha256-tbmWpZfevOmbTfaNwDDdV5XpYU4jBuIgXqL29yFR1xo=",
+        "lastModified": 1797812225,
+        "narHash": "sha256-ifbhNOB3aXZD/yg5a3ibBQzO4g2YbhAbwdAQnBEqYo0=",
         "owner": "lcleveland",
         "repo": "falcon-mcp",
-        "rev": "929759d791173ab61d9895f4919b679c50647146",
+        "rev": "891c83c02a64b52d7d9a94a4739e670c95eae3b6",
         "type": "github"
       },
       "original": {
@@ -463,11 +463,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797611584,
-        "narHash": "sha256-3zwjo3g/bxx2zoNI0qA9AtL7qVlknt3T8vngNasOV0s=",
+        "lastModified": 1797812227,
+        "narHash": "sha256-ublX8f3M7WB4LDnJRY5TW7On1ArVbr7PYSU+V6kJDJc=",
         "owner": "lcleveland",
         "repo": "microsoft-directory-mcp",
-        "rev": "0cb3321b991b9c5c0df4cf6b5921a3e38c9086ca",
+        "rev": "adea9b93f135a4d457e77d8564fd01d0b6ec1d95",
         "type": "github"
       },
       "original": {
@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797612560,
-        "narHash": "sha256-gPELXkeUqhSZbP2VYg7USFsSBa7plV5Z2TpxeoEBFuM=",
+        "lastModified": 1797812229,
+        "narHash": "sha256-wSnoqlXMZMKlKZvvc+Y4/0fghVZi6qNtQ59lzgNH7SI=",
         "owner": "lcleveland",
         "repo": "netbox-mcp",
-        "rev": "919898a8a80258af4e6b25211f5513b68b635d7c",
+        "rev": "31d7803483ce4e3cfce7910c39d21312a3d14c1b",
         "type": "github"
       },
       "original": {
