@@ -13,7 +13,7 @@
 #   claude mcp add --scope user reddit -- reddit-mcp-server
 { pkgs, ... }:
 let
-  version = "2.1.0"; # bump with scripts/check-pins.sh
+  version = "2.2.0"; # bump with scripts/check-pins.sh
 in
 {
   itera.users.lcleveland.packages = [
