@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797611555,
-        "narHash": "sha256-aPlkuV9UdS9/HeDFpEmcu+xvcEhSu0d7PCj5Vd7PUis=",
+        "lastModified": 1797971198,
+        "narHash": "sha256-2/NTjBVzjoI5jOEy0lztH9hapxG3Ntz+ON6eRPO3G+w=",
         "owner": "lcleveland",
         "repo": "freshservice-mcp",
-        "rev": "45e5296b95e43cc4a6ffb6a366187a0361e270fb",
+        "rev": "828d184aeab919a171fe6aedc69b6e634e355f54",
         "type": "github"
       },
       "original": {
