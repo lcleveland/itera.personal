@@ -16,6 +16,15 @@ let
   version = "2.2.0"; # bump with scripts/check-pins.sh
 in
 {
+  # Reads run without a prompt; create/edit/delete/save/reply keep asking.
+  environment.etc."claude-code/managed-settings.d/reddit-mcp.json".text = builtins.toJSON {
+    permissions.allow = map (t: "mcp__reddit__${t}") [
+      "get_*"
+      "browse_*"
+      "search_*"
+      "test_*"
+    ];
+  };
   itera.users.lcleveland.packages = [
     (pkgs.writeShellScriptBin "reddit-mcp-server" ''
       # ~/.npm sits on the noexec tmpfs /home (npx's bin then fails "Permission

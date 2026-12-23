@@ -63,7 +63,10 @@ let
   pkg = pkgs.appimageTools.wrapType2 {
     inherit pname version src;
     # The AppImage expects WebKitGTK 4.1 from the host.
-    extraPkgs = p: [ p.webkitgtk_4_1 p.libsoup_3 ];
+    extraPkgs = p: [
+      p.webkitgtk_4_1
+      p.libsoup_3
+    ];
     extraInstallCommands = ''
       install -m 444 -D ${desktopItem}/share/applications/${pname}.desktop \
         $out/share/applications/${pname}.desktop
@@ -79,6 +82,25 @@ let
   };
 in
 {
+  # Reads run without a prompt; anything that edits, slices, saves or deletes keeps asking.
+  environment.etc."claude-code/managed-settings.d/orcaslicer-mcp.json".text = builtins.toJSON {
+    permissions.allow = map (t: "mcp__orcaslicer__${t}") [
+      "get_*"
+      "list_*"
+      "describe_*"
+      "check_*"
+      "compare_*"
+      "search_*"
+      "find_*"
+      "browse_*"
+      "consult"
+      "recall_prints"
+      "watch_events"
+      "wait_for_printer"
+      "render_plate"
+      "diagnose_plate"
+    ];
+  };
   itera.users.lcleveland.packages = [
     (pkgs.symlinkJoin {
       name = pname;
