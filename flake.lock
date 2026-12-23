@@ -391,11 +391,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1798035311,
-        "narHash": "sha256-ZbJDsNM31Bv1FKKuzEdp2RXWGO5QkCaa76+DmLYQXPw=",
+        "lastModified": 1798039820,
+        "narHash": "sha256-DD+xHhVgg7O4JC86hQBLQDYPQ2f6N1t7nKX3MzM2ETc=",
         "owner": "lcleveland",
         "repo": "itera",
-        "rev": "8b74750c9f5d7ca50c60b3b36f9a13db053338fa",
+        "rev": "d7ce44c23c81213a485508c2e96d67b0411c2e9a",
         "type": "github"
       },
       "original": {
@@ -699,16 +699,16 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1797892221,
-        "narHash": "sha256-prwHy0C0QfNuCFloU3kYw4FWSNToAoMHHJ2wrAoMJSw=",
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d2459b10f99a84d4807eb2be29a0bb2ff2330323",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
