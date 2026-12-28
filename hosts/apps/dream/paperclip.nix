@@ -1,7 +1,6 @@
 # Paperclip — AI agent companies, as a hardened system service. Dream-only.
 #
-# The packaging + services.paperclip module live in github:lcleveland/snow-agency
-# (pinned to build/mvp until PR #23 merges; then drop the branch from the url).
+# The packaging + services.paperclip module live in github:lcleveland/snow-agency.
 # Authenticated on 127.0.0.1:3100 (loopback only), local PostgreSQL. The module
 # creates admin@paperclip.local before the server starts; first password:
 #

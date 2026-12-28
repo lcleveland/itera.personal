@@ -163,10 +163,9 @@
     };
 
     # snow-agency — Paperclip (AI agent companies) package + services.paperclip
-    # module. Dream-only, imported by hosts/apps/dream/paperclip.nix. Pinned to
-    # build/mvp: main has only the spec until PR #23 merges. Share nixpkgs.
+    # module. Dream-only, imported by hosts/apps/dream/paperclip.nix. Share nixpkgs.
     snow-agency = {
-      url = "github:lcleveland/snow-agency/build/mvp";
+      url = "github:lcleveland/snow-agency";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
