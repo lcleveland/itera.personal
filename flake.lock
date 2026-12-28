@@ -785,11 +785,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798429989,
-        "narHash": "sha256-HmdHarLhAj26M93Q0nbfXGgdAnr+/Etft8Fm71T2XZk=",
+        "lastModified": 1798430536,
+        "narHash": "sha256-QCtoOmGAcbfXwZMOMzw15Rh0q6tFfiLm9D/6/bHhGHQ=",
         "owner": "lcleveland",
         "repo": "snow-agency",
-        "rev": "23966be5b83aa11539737792eca4f36fdb10a03e",
+        "rev": "add00e907e4f1bd11736e21bf18f00858bea9f30",
         "type": "github"
       },
       "original": {
