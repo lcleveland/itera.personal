@@ -20,11 +20,12 @@
     environmentFiles = [ "/persist/secrets/paperclip.env" ];
 
     # Every agent can read every secret on the instance; see snow-agency's
-    # docs/trust-model.md. Hermes also wants
-    # /var/lib/paperclip/.hermes/config.yaml with security.allow_lazy_installs:
-    # false (docs/hermes.md).
+    # docs/trust-model.md. OpenCode is the local-model adapter: with
+    # services.ollama on (itera.ai.ollama, hosts/dream.nix) the module points it
+    # at Ollama, so Add Agent -> OpenCode lists every pulled model as
+    # ollama/<name>.
     adapters.claude_local.enable = true;
-    adapters.hermes_local.enable = true;
+    adapters.opencode_local.enable = true;
   };
 
   # Root is tmpfs: keep Paperclip's instance state and its database.
