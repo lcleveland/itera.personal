@@ -30,6 +30,14 @@
     # Pro/Max it overstates spend (snow-agency docs/operations.md, Costs).
     claudeUsageBilled = true;
 
+    # Headless Chromium behind Playwright MCP at http://127.0.0.1:8931/mcp, profile
+    # in /var/lib/paperclip/browser (persisted with the rest). In Paperclip add it
+    # as a remote MCP connection (that URL, no auth) and assign it per agent.
+    # Sign in to sites with `sudo paperclip-browser-login` + an SSH tunnel to
+    # 9222 and chrome://inspect. No auth on the port: any local user or agent can
+    # drive the signed-in browser, so use least-privilege service accounts.
+    browser.enable = true;
+
     adapters.claude_local.enable = true;
     adapters.opencode_local.enable = true;
   };

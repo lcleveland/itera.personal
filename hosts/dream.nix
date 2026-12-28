@@ -54,6 +54,8 @@ in
     # AD + Entra MCP server: Entra (Graph) works anywhere; AD needs the work
     # network, i.e. Netskope steering on.
     ./apps/work/microsoft-directory-mcp.nix
+    # Read-only M365 (mail + SharePoint) for Paperclip agents, app-only.
+    ./apps/work/paperclip-m365.nix
   ];
 
   services.netskope.autoStart = lib.mkForce false;
