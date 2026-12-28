@@ -33,8 +33,5 @@
   };
 
   # Root is tmpfs: keep Paperclip's instance state and its database.
-  itera.impermanence.directories = [
-    "/var/lib/paperclip"
-    config.services.postgresql.dataDir
-  ];
+  itera.impermanence.directories = config.services.paperclip.persistedPaths;
 }
