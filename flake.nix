@@ -161,6 +161,15 @@
       url = "github:lcleveland/freetoken";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # snow-agency — Paperclip (AI agent companies) package + services.paperclip
+    # module. Dream-only, imported by hosts/apps/dream/paperclip.nix. Pinned to
+    # build/mvp: main has only the spec until PR #23 merges. Share nixpkgs; its
+    # hermes-agent input follows our nixpkgs through snow-agency's own follows.
+    snow-agency = {
+      url = "github:lcleveland/snow-agency/build/mvp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

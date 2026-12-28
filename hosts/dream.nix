@@ -45,6 +45,7 @@ in
     ./apps/dream/freetoken.nix
     ./apps/dream/stability-matrix.nix
     ./apps/dream/orca-slicer-mcp.nix
+    ./apps/dream/paperclip.nix
     ./apps/dream/pob.nix
     ./apps/dream/python.nix
     ./apps/dream/vesktop.nix
