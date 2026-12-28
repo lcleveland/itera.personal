@@ -2,7 +2,10 @@
 #
 # The packaging + services.paperclip module live in github:lcleveland/snow-agency
 # (pinned to build/mvp until PR #23 merges; then drop the branch from the url).
-# local_trusted on 127.0.0.1:3100 (no login, loopback only), local PostgreSQL.
+# Authenticated on 127.0.0.1:3100 (loopback only), local PostgreSQL. The module
+# creates admin@paperclip.local before the server starts; first password:
+#
+#   sudo cat /var/lib/paperclip/instances/default/secrets/admin-password
 { config, inputs, ... }:
 {
   imports = [ inputs.snow-agency.nixosModules.default ];

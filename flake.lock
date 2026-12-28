@@ -911,11 +911,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798418719,
-        "narHash": "sha256-qFRlJ7cSwQ6+5pEpv/3LMY2FIRVCiB/Whhl4XHoYf34=",
+        "lastModified": 1798420380,
+        "narHash": "sha256-OmDBdGznTXyqUqVCdkxyQ5vZRxSCmdOqPE9bFS0e4fg=",
         "owner": "lcleveland",
         "repo": "snow-agency",
-        "rev": "8507b226c223588d46fa82c944d083b060d63e24",
+        "rev": "0b40f236709cabe71020f73a3e0e2bb5b7d771a1",
         "type": "github"
       },
       "original": {
