@@ -139,7 +139,7 @@ in
   services.ollama.environmentVariables = {
     OLLAMA_FLASH_ATTENTION = "1";
     OLLAMA_KV_CACHE_TYPE = "q8_0";
-    OLLAMA_CONTEXT_LENGTH = "32768";
+    OLLAMA_CONTEXT_LENGTH = "65536"; # snow-agency Hermes needs >= 64000
     OLLAMA_NUM_PARALLEL = "1";
     OLLAMA_MAX_LOADED_MODELS = "1";
   };
