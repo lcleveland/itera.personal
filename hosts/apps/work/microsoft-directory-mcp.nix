@@ -60,5 +60,19 @@
       "intune-device-actions"
       "intune-retire-wipe"
     ];
+
+    # Every group, plus m365 (entra_mail, entra_files: read-only mailbox and
+    # SharePoint/OneDrive contents), which is off by default. It reads only what
+    # the app is granted: Graph Sites.Read.All for files; mail via Exchange RBAC
+    # for Applications scoped to a group (never Entra Mail.Read: every mailbox).
+    toolGroups = [
+      "core"
+      "identity"
+      "security"
+      "policy"
+      "devices"
+      "infra"
+      "m365"
+    ];
   };
 }
