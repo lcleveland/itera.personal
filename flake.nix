@@ -163,7 +163,7 @@
     };
 
     # snow-agency — Paperclip (AI agent companies) package + services.paperclip
-    # module. Dream-only, imported by hosts/apps/dream/paperclip.nix. Share nixpkgs.
+    # module. Every host, imported by hosts/apps/common/paperclip.nix. Share nixpkgs.
     snow-agency = {
       url = "github:lcleveland/snow-agency";
       inputs.nixpkgs.follows = "nixpkgs";

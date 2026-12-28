@@ -1,4 +1,5 @@
-# Paperclip — AI agent companies, as a hardened system service. Dream-only.
+# Paperclip — AI agent companies, as a hardened system service. Every host
+# (dream + the work laptops); Copilot is dream-only, in hosts/dream.nix.
 #
 # The packaging + services.paperclip module live in github:lcleveland/snow-agency.
 # Authenticated on 127.0.0.1:3100 (loopback only), local PostgreSQL. The module
@@ -13,16 +14,17 @@
     enable = true;
 
     # Provider keys as KEY=value lines (can be empty: claude can also use a
-    # setup-token from the UI). Must exist before the first rebuild:
+    # setup-token from the UI). Must exist on each host before the first
+    # rebuild that enables this:
     #
     #   sudo install -m 0400 /dev/null /persist/secrets/paperclip.env
     environmentFiles = [ "/persist/secrets/paperclip.env" ];
 
     # Every agent can read every secret on the instance; see snow-agency's
-    # docs/trust-model.md. OpenCode is the local-model adapter: with
-    # services.ollama on (itera.ai.ollama, hosts/dream.nix) the module points it
-    # at Ollama, so Add Agent -> OpenCode lists every pulled model as
-    # ollama/<name>.
+    # docs/trust-model.md. OpenCode: where services.ollama is on (dream, via
+    # itera.ai.ollama) the module points it at Ollama, so Add Agent -> OpenCode
+    # lists every pulled model as ollama/<name>; on the laptops (no Ollama) it
+    # only has the providers you give it.
     # Record browser-login Claude runs at Claude Code's reported (API list) cost,
     # counted toward budgets. Right for usage-billed Enterprise seats; on
     # Pro/Max it overstates spend (snow-agency docs/operations.md, Costs).
@@ -30,11 +32,6 @@
 
     adapters.claude_local.enable = true;
     adapters.opencode_local.enable = true;
-    # GitHub Copilot on Paperclip's runner lane (pinned Copilot build). Sign in
-    # with a Copilot token connection in the agent's settings. Host-wide: this
-    # turns on programs.nix-ld, so generic Linux binaries (including ones agents
-    # download) run on dream.
-    adapters.paperclip_runner.enable = true;
   };
 
   # Root is tmpfs: keep Paperclip's instance state and its database.

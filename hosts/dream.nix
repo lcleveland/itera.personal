@@ -45,7 +45,6 @@ in
     ./apps/dream/freetoken.nix
     ./apps/dream/stability-matrix.nix
     ./apps/dream/orca-slicer-mcp.nix
-    ./apps/dream/paperclip.nix
     ./apps/dream/pob.nix
     ./apps/dream/python.nix
     ./apps/dream/vesktop.nix
@@ -58,6 +57,12 @@ in
   ];
 
   services.netskope.autoStart = lib.mkForce false;
+
+  # GitHub Copilot in Paperclip (apps/common/paperclip.nix), dream only: it
+  # turns on programs.nix-ld host-wide, so generic Linux binaries (including
+  # ones agents download) run here. Sign in with a Copilot token connection in
+  # the agent's settings.
+  services.paperclip.adapters.paperclip_runner.enable = true;
 
   itera = {
     networking.hostName = "DREAM";
