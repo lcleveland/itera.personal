@@ -30,6 +30,11 @@
 
     adapters.claude_local.enable = true;
     adapters.opencode_local.enable = true;
+    # GitHub Copilot on Paperclip's runner lane (pinned Copilot build). Sign in
+    # with a Copilot token connection in the agent's settings. Host-wide: this
+    # turns on programs.nix-ld, so generic Linux binaries (including ones agents
+    # download) run on dream.
+    adapters.paperclip_runner.enable = true;
   };
 
   # Root is tmpfs: keep Paperclip's instance state and its database.
