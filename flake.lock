@@ -463,11 +463,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798428526,
-        "narHash": "sha256-PTVLzByAnJ248IM6c2/0d6ZexjVjLq2IKrszvAqDQps=",
+        "lastModified": 1798491783,
+        "narHash": "sha256-Yfh59CohJ/tVhuoDDb6LVDLX57IKQl72hHJiE6qa7VY=",
         "owner": "lcleveland",
         "repo": "microsoft-directory-mcp",
-        "rev": "3bcbaf916e32ae2f9f5a83d5b714d418c36beaae",
+        "rev": "70e7e9a873816d1ceba2cf986801fab027bb5181",
         "type": "github"
       },
       "original": {
