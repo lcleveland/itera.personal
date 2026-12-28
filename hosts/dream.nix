@@ -132,6 +132,18 @@ in
     # CPU. If dream has an NVIDIA GPU, also set `itera.nvidia.enable = true;` (auto
     # then picks the CUDA build); for an AMD GPU set `ai.ollama.acceleration = "rocm";`.
   };
+  # Ollama tuned for one user on an RTX 5090 (32 GB). Flash attention must be on
+  # for the q8_0 KV cache, which halves context memory at ~no quality cost. One
+  # request and one model at a time: parallel slots multiply context memory, and
+  # these models (17-42 GB) can't share 32 GB without spilling to CPU.
+  services.ollama.environmentVariables = {
+    OLLAMA_FLASH_ATTENTION = "1";
+    OLLAMA_KV_CACHE_TYPE = "q8_0";
+    OLLAMA_CONTEXT_LENGTH = "32768";
+    OLLAMA_NUM_PARALLEL = "1";
+    OLLAMA_MAX_LOADED_MODELS = "1";
+  };
+
   # itera's NVIDIA module sets this to "0", which blocks VRR for OpenGL games.
   environment.variables.__GL_VRR_ALLOWED = lib.mkForce "1";
 
