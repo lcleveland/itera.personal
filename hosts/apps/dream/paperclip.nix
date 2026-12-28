@@ -23,6 +23,11 @@
     # services.ollama on (itera.ai.ollama, hosts/dream.nix) the module points it
     # at Ollama, so Add Agent -> OpenCode lists every pulled model as
     # ollama/<name>.
+    # Record browser-login Claude runs at Claude Code's reported (API list) cost,
+    # counted toward budgets. Right for usage-billed Enterprise seats; on
+    # Pro/Max it overstates spend (snow-agency docs/operations.md, Costs).
+    claudeUsageBilled = true;
+
     adapters.claude_local.enable = true;
     adapters.opencode_local.enable = true;
   };
