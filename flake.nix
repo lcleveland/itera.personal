@@ -99,6 +99,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # omnigent-nix — omnigent (the alpha AI-agent meta-harness, `omni`) packaged
+    # with uv2nix, pinned to one tested release. A flake exposing
+    # nixosModules.default (programs.omnigent.*); nothing work-specific, so it is
+    # imported for every host by hosts/apps/common/omnigent.nix. Share nixpkgs.
+    omnigent-nix = {
+      url = "github:lcleveland/omnigent-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Netskope Client for Linux (the corporate SASE/SSE endpoint agent).
     # A flake exposing nixosModules.default (option: services.netskope.*) plus the
     # unfree, tenant-specific NSClient.run packaging. Unlike ninjarmm-ncplayer this
