@@ -58,12 +58,6 @@ in
 
   services.netskope.autoStart = lib.mkForce false;
 
-  # GitHub Copilot in Paperclip (apps/common/paperclip.nix), dream only: it
-  # turns on programs.nix-ld host-wide, so generic Linux binaries (including
-  # ones agents download) run here. Sign in with a Copilot token connection in
-  # the agent's settings.
-  services.paperclip.adapters.paperclip_runner.enable = true;
-
   itera = {
     networking.hostName = "DREAM";
     hardware.cpu = "amd";
@@ -144,7 +138,7 @@ in
   services.ollama.environmentVariables = {
     OLLAMA_FLASH_ATTENTION = "1";
     OLLAMA_KV_CACHE_TYPE = "q8_0";
-    OLLAMA_CONTEXT_LENGTH = "65536"; # Paperclip OpenCode agents lose long tasks at the 32K default
+    OLLAMA_CONTEXT_LENGTH = "65536"; # agents lose long tasks at the 32K default
     OLLAMA_NUM_PARALLEL = "1";
     OLLAMA_MAX_LOADED_MODELS = "1";
   };

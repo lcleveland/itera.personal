@@ -23,7 +23,6 @@
     ./apps/common/freshservice-mcp.nix
     ./apps/common/falcon-mcp.nix
     ./apps/common/reddit-mcp.nix
-    ./apps/common/paperclip.nix
     ./apps/common/sshpass.nix
     inputs.ninjarmm-ncplayer.nixosModules.default
     # OMNIKEY reader + fob inventory scanner (omnikey-fob).

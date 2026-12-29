@@ -728,8 +728,7 @@
         "network-mcp": "network-mcp",
         "ninjaone-mcp": "ninjaone-mcp",
         "ninjarmm-ncplayer": "ninjarmm-ncplayer",
-        "nixpkgs": "nixpkgs",
-        "snow-agency": "snow-agency"
+        "nixpkgs": "nixpkgs"
       }
     },
     "rust-overlay": {
@@ -775,26 +774,6 @@
       "original": {
         "owner": "wlrfx",
         "repo": "scenefx",
-        "type": "github"
-      }
-    },
-    "snow-agency": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798486977,
-        "narHash": "sha256-9hIG1FjxByIqbKs2P4a3L5uYlnqcLR4hkHC1SltxsWc=",
-        "owner": "lcleveland",
-        "repo": "snow-agency",
-        "rev": "b694a4e52e359889171f25ecbfc1bfcdbbc74571",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lcleveland",
-        "repo": "snow-agency",
         "type": "github"
       }
     },

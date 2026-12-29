@@ -161,13 +161,6 @@
       url = "github:lcleveland/freetoken";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # snow-agency — Paperclip (AI agent companies) package + services.paperclip
-    # module. Every host, imported by hosts/apps/common/paperclip.nix. Share nixpkgs.
-    snow-agency = {
-      url = "github:lcleveland/snow-agency";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
