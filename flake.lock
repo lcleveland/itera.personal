@@ -819,11 +819,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798644974,
-        "narHash": "sha256-TchrZ+ZSGaTkp6gByeoQ4uhv0vIvegkV5MK3cKiwKgQ=",
+        "lastModified": 1798648555,
+        "narHash": "sha256-7dnjjXlHSaUVcajqVtAqnKksIk+iki8xaAgaMe7ZIjo=",
         "owner": "lcleveland",
         "repo": "omnigent-nix",
-        "rev": "02f5ac1ecc61e539f219a26e8952d1d48a496628",
+        "rev": "ae4007926487bcbd3c040e1a55dfd67f8ac329d2",
         "type": "github"
       },
       "original": {
