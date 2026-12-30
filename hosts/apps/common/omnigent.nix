@@ -23,10 +23,7 @@
 
   # ~/.omnigent (chat.db + WAL, settings) and ~/omnigent-projects. Not
   # `itera.impermanence.homes.directories`: that replaces itera's curated list.
-  # ~/.hermes, ~/.codex and ~/.pi are the harnesses' own state, which the flake leaves to us.
-  itera.impermanence.users.lcleveland.directories = config.programs.omnigent.persistedHomePaths ++ [
-    ".hermes"
-    ".codex"
-    ".pi"
-  ];
+  # harnessHomePaths: config dirs of the enabled harnesses (.codex, .hermes, .pi/agent).
+  itera.impermanence.users.lcleveland.directories =
+    config.programs.omnigent.persistedHomePaths ++ config.programs.omnigent.harnessHomePaths;
 }
