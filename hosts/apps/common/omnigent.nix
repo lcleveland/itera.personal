@@ -10,6 +10,7 @@
   programs.omnigent = {
     enable = true;
     harnesses.hermes.enable = true;
+    harnesses.codex.enable = true;
     # Systemd user unit instead of `omni` spawning its own daemon. startAtBoot lingers
     # the user so it runs before login; keyring-stored keys still need a login.
     service = {
@@ -21,8 +22,9 @@
 
   # ~/.omnigent (chat.db + WAL, settings) and ~/omnigent-projects. Not
   # `itera.impermanence.homes.directories`: that replaces itera's curated list.
-  # ~/.hermes is hermes's own state, which the flake leaves to us.
+  # ~/.hermes and ~/.codex are the harnesses' own state, which the flake leaves to us.
   itera.impermanence.users.lcleveland.directories = config.programs.omnigent.persistedHomePaths ++ [
     ".hermes"
+    ".codex"
   ];
 }
