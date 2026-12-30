@@ -104,7 +104,7 @@
     # nixosModules.default (programs.omnigent.*); nothing work-specific, so it is
     # imported for every host by hosts/apps/common/omnigent.nix. Share nixpkgs.
     omnigent-nix = {
-      url = "github:lcleveland/omnigent-nix/harness-toggles"; # back to main once PR #28 merges
+      url = "github:lcleveland/omnigent-nix/restart-on-harness-change"; # back to main once PR #33 merges
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

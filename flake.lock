@@ -819,16 +819,16 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798595881,
-        "narHash": "sha256-2FBlNWCVQTVt4ioeQnMftG0cJH6CLr89WRayTUbVlZY=",
+        "lastModified": 1798597595,
+        "narHash": "sha256-NO+RIeCPD/FiQKPwZ7/RpaPQFAmGF0qQw2bfMGgBVZE=",
         "owner": "lcleveland",
         "repo": "omnigent-nix",
-        "rev": "00c5333aba76ec854d72c0b80828bd98fa7f3bf7",
+        "rev": "94ad9ec31a7dfa908987af25d7adfc4405bbeb02",
         "type": "github"
       },
       "original": {
         "owner": "lcleveland",
-        "ref": "harness-toggles",
+        "ref": "restart-on-harness-change",
         "repo": "omnigent-nix",
         "type": "github"
       }
