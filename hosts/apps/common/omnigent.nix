@@ -1,13 +1,20 @@
 # omnigent (github:lcleveland/omnigent-nix) — the alpha AI-agent meta-harness,
-# `omni`. It starts its own host daemon and local server (127.0.0.1:6767); there
-# is no systemd unit, and don't run `omni host enable` (its unit points at a store
-# path that breaks after GC). Harnesses come from PATH: claude via itera's
-# ai.claude battery in common.nix. Update by `nix flake update omnigent-nix`.
+# `omni`. Its host daemon and local server (127.0.0.1:6767) run as the flake's
+# systemd user service below; the flake removes upstream's `omni host enable`.
+# Harnesses come from PATH: claude via itera's ai.claude battery in common.nix.
+# Update by `nix flake update omnigent-nix`.
 { config, inputs, ... }:
 {
   imports = [ inputs.omnigent-nix.nixosModules.default ];
 
-  programs.omnigent.enable = true;
+  programs.omnigent = {
+    enable = true;
+    # Systemd user unit (starts at login) instead of `omni` spawning its own daemon.
+    service = {
+      enable = true;
+      users = [ "lcleveland" ];
+    };
+  };
 
   # ~/.omnigent (chat.db + WAL, settings) and ~/omnigent-projects. Not
   # `itera.impermanence.homes.directories`: that replaces itera's curated list.
