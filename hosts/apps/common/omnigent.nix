@@ -9,10 +9,12 @@
 
   programs.omnigent = {
     enable = true;
-    # Systemd user unit (starts at login) instead of `omni` spawning its own daemon.
+    # Systemd user unit instead of `omni` spawning its own daemon. startAtBoot lingers
+    # the user so it runs before login; keyring-stored keys still need a login.
     service = {
       enable = true;
       users = [ "lcleveland" ];
+      startAtBoot = true;
     };
   };
 
