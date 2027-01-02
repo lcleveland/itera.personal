@@ -13,7 +13,7 @@
 #   claude mcp add --scope user reddit -- reddit-mcp-server
 { pkgs, ... }:
 let
-  version = "2.4.0"; # bump with scripts/check-pins.sh
+  version = "2.5.0"; # bump with scripts/check-pins.sh
 in
 {
   # Reads run without a prompt; create/edit/delete/save/reply keep asking.
